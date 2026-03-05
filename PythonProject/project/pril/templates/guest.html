@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link>
+    <title>Список товаров</title>
+    <link>
+</head>
+<body>
+<a href="{% url 'login' %}">Назад</a>
+<h1>Список товаров</h1>
+
+{% for product in products %}
+<div class="product
+{% if product.stock == 0 %}no_stock{% endif %}
+{% if product.discount > 15 %}big_discount{% endif %}">
+
+    <div class="info">
+        <b>{{ product.category.name }} | {{ product.name }}</b><br><br>
+
+        Описание товара: {{ product.description }}<br>
+        Производитель: {{ product.manufacturer.name }}<br>
+        Поставщик: {{ product.supplier.name }}<br>
+
+        Цена:
+        {% if product.discount > 0 %}
+            <span class="old_price">{{ product.price }} ₽</span>
+            <span class="new_price">{{ product.final_price }} ₽</span>
+        {% else %}
+            {{ product.price }} ₽
+        {% endif %}
+        <br>
+
+        Ед. измерения: {{ product.unit }}<br>
+        Количество на складе: {{ product.stock }}
+    </div>
+</div>
+{% endfor %}
+
+</body>
+</html>
